@@ -1,6 +1,6 @@
 # Leo CocoaPods Specs
 
-Aeris 和 LeoURN 的 CocoaPods Specs 索引，供 iOS 原生工程、React Native 和 Flutter 插件解析原生依赖。
+Aeris、LeoURN 和 Modora 的公开 CocoaPods Specs 索引，供 iOS 原生工程、React Native 和 Flutter 插件解析原生依赖。
 
 ## 配置 Podfile
 
@@ -10,6 +10,8 @@ source 'https://cdn.cocoapods.org/'
 
 platform :ios, '15.0'
 
+# 按项目需要选择以下依赖
+pod 'Modora'
 pod 'AerisContracts', '= 0.26.0-preview.2'
 pod 'Aeris/Core', '= 0.26.0-preview.2'
 ```
@@ -18,10 +20,13 @@ pod 'Aeris/Core', '= 0.26.0-preview.2'
 
 RN/Flutter 插件通常由各自平台工具自动链接。使用 npm 包 `leo-urn` 时，`LeoURN` 和 `AerisRN` 由 RN 自动链接，Podfile 保留上面的源配置，不要重复声明其他来源的同名 Pod。URN 最低 iOS `15.1`，Swift 模块名为 `URN`。
 
+Modora 是面向 Swift 的模块管理框架。使用上方两个 source 后，在应用的 target 内声明 `pod 'Modora'` 即可。只需要部分能力时，可替换为 `Modora/Core`、`Modora/UIKit` 或 `Modora/SwiftUI`。已有本仓库的本地索引时，请先同步索引再安装。详见 [Modora 接入指南](https://github.com/zhangguozhong/Modora#cocoapods)。
+
 ## 版本
 
 | 组件 | 当前版本 |
 |---|---|
+| Modora | `0.4.3` |
 | AerisContracts / Aeris / AerisHost | `0.26.0-preview.2` |
 | LeoURN | `0.3.0-preview.1` |
 
@@ -29,6 +34,7 @@ RN/Flutter 插件通常由各自平台工具自动链接。使用 npm 包 `leo-u
 
 ## 使用说明
 
+- [Modora](https://github.com/zhangguozhong/Modora)
 - [Aeris](https://github.com/zhangguozhong/aeris-sdk)
 - [URN](https://github.com/zhangguozhong/leo-urn)
 - [FlutterHull](https://github.com/zhangguozhong/flutter-hull)
