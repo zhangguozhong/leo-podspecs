@@ -26,7 +26,7 @@ Modora 是面向 Swift 的模块管理框架。使用上方两个 source 后，�
 
 | 组件 | 当前版本 |
 |---|---|
-| Modora | `0.4.3` |
+| Modora | `0.5.0` |
 | AerisContracts / Aeris / AerisHost | `0.26.0-preview.2` |
 | LeoURN | `0.3.0-preview.1` |
 
