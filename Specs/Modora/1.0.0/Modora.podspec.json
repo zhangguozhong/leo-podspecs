@@ -1,0 +1,84 @@
+{
+  "name": "Modora",
+  "version": "1.0.0",
+  "summary": "Composable modules, typed routes and standalone services for Swift.",
+  "description": "Session isolation, shared service dependencies, typed navigation and transactional module activation for Swift, UIKit and SwiftUI.",
+  "homepage": "https://github.com/zhangguozhong/Modora",
+  "authors": "zhangguozhong",
+  "license": {
+    "type": "MIT",
+    "file": "LICENSE"
+  },
+  "source": {
+    "git": "https://github.com/zhangguozhong/Modora.git",
+    "tag": "1.0.0"
+  },
+  "platforms": {
+    "ios": "15.0",
+    "osx": "12.0"
+  },
+  "swift_versions": [
+    "5.0"
+  ],
+  "default_subspecs": [
+    "SwiftUI",
+    "UIKit"
+  ],
+  "pod_target_xcconfig": {
+    "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "$(inherited) MODORA_COCOAPODS",
+    "OTHER_SWIFT_FLAGS": "$(inherited) \"@$(BUILD_DIR)/ModoraPlugins/$(XCODE_VERSION_ACTUAL)/libModoraMacros.resp\" -load-plugin-library \"$(BUILD_DIR)/ModoraPlugins/$(XCODE_VERSION_ACTUAL)/libModoraMacros.dylib\" -package-name Modora"
+  },
+  "subspecs": [
+    {
+      "name": "Core",
+      "dependencies": {
+        "ModoraCore": [
+          "1.0.0"
+        ]
+      }
+    },
+    {
+      "name": "Module",
+      "dependencies": {
+        "ModoraModule": [
+          "1.0.0"
+        ]
+      }
+    },
+    {
+      "name": "Router",
+      "dependencies": {
+        "ModoraRouter": [
+          "1.0.0"
+        ]
+      }
+    },
+    {
+      "name": "Service",
+      "dependencies": {
+        "ModoraService": [
+          "1.0.0"
+        ]
+      }
+    },
+    {
+      "name": "UIKit",
+      "dependencies": {
+        "Modora/Module": [],
+        "Modora/Router": [],
+        "Modora/Service": []
+      },
+      "source_files": "ModoraUIKit/**/*.swift"
+    },
+    {
+      "name": "SwiftUI",
+      "dependencies": {
+        "Modora/Module": [],
+        "Modora/Router": [],
+        "Modora/Service": []
+      },
+      "source_files": "ModoraSwiftUI/**/*.swift"
+    }
+  ],
+  "swift_version": "5.0"
+}

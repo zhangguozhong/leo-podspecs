@@ -26,7 +26,7 @@ Modora 支持独立使用或组合使用 Swift 模块管理、类型安全路由
 
 | 组件 | 当前版本 |
 |---|---|
-| Modora | `0.8.0` |
+| Modora | `1.0.0` |
 | AerisContracts / Aeris / AerisHost | `0.26.0-preview.2` |
 | LeoURN | `0.3.0-preview.1` |
 
