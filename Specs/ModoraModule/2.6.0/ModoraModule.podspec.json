@@ -1,0 +1,35 @@
+{
+  "name": "ModoraModule",
+  "version": "2.6.0",
+  "summary": "Module lifecycle and sub-application management for Modora.",
+  "homepage": "https://github.com/zhangguozhong/Modora",
+  "authors": "zhangguozhong",
+  "license": {
+    "type": "MIT",
+    "file": "LICENSE"
+  },
+  "source": {
+    "git": "https://github.com/zhangguozhong/Modora.git",
+    "tag": "2.6.0"
+  },
+  "platforms": {
+    "ios": "15.0",
+    "osx": "12.0"
+  },
+  "swift_versions": [
+    "5.0"
+  ],
+  "source_files": "ModoraModule/**/*.swift",
+  "dependencies": {
+    "ModoraCore": [
+      "2.6.0"
+    ],
+    "ModoraPresentation": [
+      "2.6.0"
+    ]
+  },
+  "pod_target_xcconfig": {
+    "OTHER_SWIFT_FLAGS": "$(inherited) \"@$(BUILD_DIR)/ModoraPlugins/$(XCODE_VERSION_ACTUAL)/libModoraMacros.resp\" -load-plugin-library \"$(BUILD_DIR)/ModoraPlugins/$(XCODE_VERSION_ACTUAL)/libModoraMacros.dylib\" -package-name Modora"
+  },
+  "swift_version": "5.0"
+}
