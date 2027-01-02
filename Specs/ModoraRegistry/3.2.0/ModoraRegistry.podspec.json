@@ -1,0 +1,54 @@
+{
+  "name": "ModoraRegistry",
+  "version": "3.2.0",
+  "summary": "Type registration and host macro plugin for Modora.",
+  "homepage": "https://github.com/zhangguozhong/Modora",
+  "authors": "zhangguozhong",
+  "license": {
+    "type": "MIT",
+    "file": "LICENSE"
+  },
+  "source": {
+    "git": "https://github.com/zhangguozhong/Modora.git",
+    "tag": "3.2.0"
+  },
+  "platforms": {
+    "ios": "15.0",
+    "osx": "12.0"
+  },
+  "swift_versions": [
+    "5.0"
+  ],
+  "source_files": "ModoraRegistry/**/*.swift",
+  "preserve_paths": [
+    "ModoraMacros/Implementation/**/*.swift",
+    "ModoraMacros/build.sh",
+    "ModoraMacros/build_plugin.py",
+    "ModoraMacros/ModoraCompilerPlugin.swift"
+  ],
+  "script_phases": {
+    "name": "Build Modora host macro plugin",
+    "execution_position": "before_compile",
+    "always_out_of_date": "1",
+    "input_files": [
+      "$(PODS_TARGET_SRCROOT)/ModoraMacros/build.sh",
+      "$(PODS_TARGET_SRCROOT)/ModoraMacros/build_plugin.py",
+      "$(PODS_TARGET_SRCROOT)/ModoraMacros/ModoraCompilerPlugin.swift",
+      "$(PODS_TARGET_SRCROOT)/ModoraMacros/Implementation"
+    ],
+    "output_files": [
+      "$(BUILD_DIR)/ModoraPlugins/$(XCODE_VERSION_ACTUAL)/libModoraMacros.dylib",
+      "$(BUILD_DIR)/ModoraPlugins/$(XCODE_VERSION_ACTUAL)/libModoraMacros.resp"
+    ],
+    "script": "      set -eu\n      SRCROOT=\"$PODS_TARGET_SRCROOT\" sh \"$PODS_TARGET_SRCROOT/ModoraMacros/build.sh\"\n"
+  },
+  "pod_target_xcconfig": {
+    "OTHER_SWIFT_FLAGS": "$(inherited) \"@$(BUILD_DIR)/ModoraPlugins/$(XCODE_VERSION_ACTUAL)/libModoraMacros.resp\" -load-plugin-library \"$(BUILD_DIR)/ModoraPlugins/$(XCODE_VERSION_ACTUAL)/libModoraMacros.dylib\" -package-name Modora",
+    "ENABLE_USER_SCRIPT_SANDBOXING": "NO"
+  },
+  "user_target_xcconfig": {
+    "OTHER_SWIFT_FLAGS": "$(inherited) \"@$(BUILD_DIR)/ModoraPlugins/$(XCODE_VERSION_ACTUAL)/libModoraMacros.resp\" -load-plugin-library \"$(BUILD_DIR)/ModoraPlugins/$(XCODE_VERSION_ACTUAL)/libModoraMacros.dylib\"",
+    "OTHER_LDFLAGS": "$(inherited) -ObjC"
+  },
+  "swift_version": "5.0"
+}
